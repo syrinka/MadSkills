@@ -27,8 +27,16 @@
     <MadSkills_SleepStopDecayingTip>RimWorld default value: off
 睡眠時禁用 XP 流失。</MadSkills_SleepStopDecayingTip>
     <MadSkills_AlterGreatMemoryLabel>修改记忆特性</MadSkills_AlterGreatMemoryLabel>
-    <MadSkills_AlterGreatMemoryTip>RimWorld default value: off
+    <MadSkills_AlterGreatMemoryTip>Default value: off
 修改特性「過目不忘」与「博闻强识」的行為：将技能遺忘速度降低改為學習速度增加。（需要重启）</MadSkills_AlterGreatMemoryTip>
+
+    <MadSkills_OverLimitMarginLabel>Lv.20+ margin(20)</MadSkills_OverLimitMarginLabel>
+    <MadSkills_OverLimitMarginTip>Default value: 4
+20 級的基礎衰減為 decay(20)=12。此後每高一級，衰減增加 decay(n+1) = decay(n) + margin(n)</MadSkills_OverLimitMarginTip>
+    <MadSkills_OverLimitMarginIncrementLabel>Lv.20+ increment</MadSkills_OverLimitMarginIncrementLabel>
+    <MadSkills_OverLimitMarginIncrementTip>Default value: 0
+margin(n+1) = margin(n) + increment</MadSkills_OverLimitMarginIncrementTip>
+    <MadSkills_OverLimitPreviewLabel>20 級起每 tick 的衰減值（未乘技能遺忘系數）：</MadSkills_OverLimitPreviewLabel>
 
     <MadSkills_ResetDefaults>恢復預設設定</MadSkills_ResetDefaults>
 

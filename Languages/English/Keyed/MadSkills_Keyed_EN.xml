@@ -27,8 +27,16 @@ Prevents skills from going down a level; XP to next level decays as per multipli
 	<MadSkills_SleepStopDecayingTip>RimWorld default value: off
 Only awaken pawn will lose their skill XP.</MadSkills_SleepStopDecayingTip>
 	<MadSkills_AlterGreatMemoryLabel>Alternative memory traits</MadSkills_AlterGreatMemoryLabel>
-	<MadSkills_AlterGreatMemoryTip>RimWorld default value: off
+	<MadSkills_AlterGreatMemoryTip>Default value: off
 Changes behavior of memory related traits, eg. great memory and perfect memory, instead of decrease forget rate, they now boost learning rate. (require restart)</MadSkills_AlterGreatMemoryTip>
+
+	<MadSkills_OverLimitMarginLabel>Lv.20+ margin(20)</MadSkills_OverLimitMarginLabel>
+	<MadSkills_OverLimitMarginTip>Default value: 4
+Base decay at level 20 is decay(20) = 12. Each level above adds: decay(n+1) = decay(n) + margin(n)</MadSkills_OverLimitMarginTip>
+	<MadSkills_OverLimitMarginIncrementLabel>Lv.20+ increment</MadSkills_OverLimitMarginIncrementLabel>
+	<MadSkills_OverLimitMarginIncrementTip>Default value: 0
+margin(n+1) = margin(n) + increment</MadSkills_OverLimitMarginIncrementTip>
+	<MadSkills_OverLimitPreviewLabel>Decay per interval from Lv.20 (before the decay multiplier):</MadSkills_OverLimitPreviewLabel>
 
 	<MadSkills_ResetDefaults>Reset to defaults</MadSkills_ResetDefaults>
 

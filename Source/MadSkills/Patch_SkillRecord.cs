@@ -30,7 +30,9 @@ namespace RTMadSkills
             }
             if (!ModSettings.disableDegrade || __instance.XpProgressPercent > 0.1f)
             {
-                float xpToLearn = VanillaDecay(__instance.GetLevel(includeAptitudes: false)) * ModSettings.decayMultiplier;
+                // levelInt, not GetLevel(): GetLevel clamps to 20, which would hide any level gained
+                // through mods that raise the level cap. Vanilla Interval() switches on levelInt too.
+                float xpToLearn = DecayPerInterval(__instance.levelInt) * ModSettings.decayMultiplier;
                 xpToLearn *= Compatible.ExtraFactor(__instance);
                 if (xpToLearn != 0.0f)
                 {
@@ -40,7 +42,13 @@ namespace RTMadSkills
             return false;
         }
 
-        private static float VanillaDecay(int level)
+        // Vanilla decay per interval for levels 10..19. Level 20 stays at vanilla 12; above that the
+        // player-configured recurrence applies:
+        //   margin(20) = overLimitMargin, margin(n+1) = margin(n) + overLimitMarginIncrement
+        //   decay(20)  = 12,            decay(n+1)  = decay(n) + margin(n)
+        // which closes to decay(n) = 12 + margin*(n-20) + inc*(n-20)*(n-21)/2.
+        // Also used by the settings window to preview the curve, hence internal.
+        internal static float DecayPerInterval(int level)
         {
             switch (level)
             {
@@ -60,10 +68,11 @@ namespace RTMadSkills
             {
                 return 0f;
             }
-            else
-            {
-                return -12f;
-            }
+            int above = level - 20;
+            float decay = 12
+                + ModSettings.overLimitMargin * above
+                + ModSettings.overLimitMarginIncrement * above * (above - 1) * 0.5f;
+            return -decay;
         }
     }
 
