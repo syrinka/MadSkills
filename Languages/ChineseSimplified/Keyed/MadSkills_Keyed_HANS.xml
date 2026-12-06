@@ -26,10 +26,9 @@
     <MadSkills_SleepStopDecayingLabel>睡眠时 XP 不流失</MadSkills_SleepStopDecayingLabel>
     <MadSkills_SleepStopDecayingTip>RimWorld default value: off
 睡眠时禁用 XP 流失。</MadSkills_SleepStopDecayingTip>
-    <MadSkills_AlternativeGreatMemoryDescription>{PAWN_nameDef} has a fantastic memory for detail. {PAWN_pronoun} will learn new skills slightly faster than other people.</MadSkills_AlternativeGreatMemoryDescription>
-    <MadSkills_AlterGreatMemoryLabel>修改“过目不忘”特性</MadSkills_AlterGreatMemoryLabel>
+    <MadSkills_AlterGreatMemoryLabel>修改记忆特性</MadSkills_AlterGreatMemoryLabel>
     <MadSkills_AlterGreatMemoryTip>RimWorld default value: off
-修改特性“过目不忘”的行为：技能遗忘速度减半改为学习速度增加 25%。</MadSkills_AlterGreatMemoryTip>
+修改特性“过目不忘”与“博闻强识”的行为：将技能遗忘速度降低改为学习速度增加。（需要重启）</MadSkills_AlterGreatMemoryTip>
 
     <MadSkills_OverlimitMultiplierLabel>Lv.20+ XP 获取系数</MadSkills_OverlimitMultiplierLabel>
     <MadSkills_OverlimitMultiplierTip>RimWorld default value: --

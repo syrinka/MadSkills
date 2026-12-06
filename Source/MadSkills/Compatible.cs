@@ -14,8 +14,6 @@ namespace RTMadSkills
     [StaticConstructorOnStartup]
     public static class Compatible
     {
-        public static Dictionary<int, float> powerCache = new Dictionary<int, float>();
-
         static Compatible()
         {
             Harmony harmony = new Harmony("cedaro.MadSkillsPlus");
@@ -52,7 +50,7 @@ namespace RTMadSkills
             if (VEF)
             {
                 harm.CreateReversePatcher(
-                    AccessTools.Method("VanillaGenesExpanded.VanillaGenesExpanded_SkillRecord_Interval_Transpiler_Patch:GetMultiplier"),
+                    AccessTools.Method("VEF.Genes.VanillaExpandedFramework_SkillRecord_Interval_Transpiler_Patch:GetMultiplier"),
                     new HarmonyMethod(typeof(Compatible), nameof(Compatible.VEF_GetMultiplier))
                 ).Patch();
             }
@@ -83,29 +81,20 @@ namespace RTMadSkills
 
         public static float ExtraFactor(SkillRecord sk)
         {
+            // forget rate factor
             float factor = 1f;
-            if (!ModSettings.greatMemoryAltered && sk.Pawn.story.traits.HasTrait(TraitDefOf.GreatMemory))
+            if (sk.Pawn.story.traits.HasTrait(TraitDefOf.GreatMemory))
             {
                 factor *= 0.5f;
             }
+            if (sk.Pawn.story.traits.HasTrait(TraitDefOf.PerfectMemory))
+            {
+                factor *= 0f;
+            }
+
             if (sk.ExperiencedLevel() > 0)
             {
                 factor *= Mathf.Pow(ModSettings.ExperienceMultiplier, sk.ExperiencedLevel());
-            }
-
-            if (sk.GetLevel() > 20 && ModSettings.overlimitXPMultiplier != 1f)
-            {
-                var level = sk.GetLevel();
-                if (powerCache.ContainsKey(level))
-                {
-                    factor *= powerCache[level];
-                }
-                else
-                {
-                    var pow = Mathf.Pow(ModSettings.overlimitXPMultiplier, level - 20);
-                    powerCache[level] = pow;
-                    factor *= pow;
-                }
             }
 
             if (VSE)
@@ -148,9 +137,13 @@ namespace RTMadSkills
                 builder.AppendLine("  - " + "Experience".Translate() + ": x" + factor.ToStringPercent("F0"));
             }
 
-            if (!ModSettings.greatMemoryAltered && sk.Pawn.story.traits.HasTrait(TraitDefOf.GreatMemory))
+            if (sk.Pawn.story.traits.HasTrait(TraitDefOf.GreatMemory))
             {
                 builder.AppendLine("  - " + TraitDefOf.GreatMemory.degreeDatas[0].LabelCap + ": x50%");
+            }
+            if (sk.Pawn.story.traits.HasTrait(TraitDefOf.PerfectMemory))
+            {
+                builder.AppendLine("  - " + TraitDefOf.PerfectMemory.degreeDatas[0].LabelCap + ": x0");
             }
 
             if (VEF && VEF_GetMultiplier(sk.Pawn) != 1f)

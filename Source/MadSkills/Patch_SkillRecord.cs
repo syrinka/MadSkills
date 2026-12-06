@@ -6,6 +6,9 @@ using System.Reflection;
 using System.Reflection.Emit;
 using Verse;
 
+using UnityEngine;
+
+
 namespace RTMadSkills
 {
     // VEF gene skip check
@@ -18,6 +21,7 @@ namespace RTMadSkills
     {
         private static bool Prefix(SkillRecord __instance)
         {
+            if (!__instance.Pawn.IsColonist) return true;
             if (ModSettings.sleepStopDecaying && !__instance.Pawn.Awake())
             {
                 return false;
@@ -29,7 +33,7 @@ namespace RTMadSkills
             }
             if (!ModSettings.disableDegrade || __instance.XpProgressPercent > 0.1f)
             {
-                float xpToLearn = VanillaDecay(__instance.GetLevel()) * ModSettings.DecayMultiplier;
+                float xpToLearn = VanillaDecay(__instance.GetLevel(includeAptitudes: false)) * ModSettings.DecayMultiplier;
                 xpToLearn *= Compatible.ExtraFactor(__instance);
                 if (xpToLearn != 0.0f)
                 {
@@ -54,7 +58,14 @@ namespace RTMadSkills
                 case 18: return -6.0f;
                 case 19: return -8.0f;
                 case 20: return -12.0f;
-                default: return 0.0f;
+            }
+            if (level < 10)
+            {
+                return 0f;
+            }
+            else
+            {
+                return -12f;
             }
         }
     }
@@ -63,6 +74,8 @@ namespace RTMadSkills
     [HarmonyPatch("LearnRateFactor")]
     internal static class Patch_SkillRecordLearnRateFactor
     {
+        public static Dictionary<int, float> powerCache = new Dictionary<int, float>();
+
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var _instructions = instructions.MethodReplacer(
@@ -79,6 +92,24 @@ namespace RTMadSkills
                     continue;
                 }
                 yield return instruction;
+            }
+        }
+
+        private static void Postfix(SkillRecord __instance, ref float __result)
+        {
+            var level = __instance.GetUnclampedLevel();
+            if (level > 20 && ModSettings.overlimitXPMultiplier != 1f)
+            {
+                if (powerCache.ContainsKey(level))
+                {
+                    __result *= powerCache[level];
+                }
+                else
+                {
+                    var pow = Mathf.Pow(ModSettings.overlimitXPMultiplier, level - 20);
+                    powerCache[level] = pow;
+                    __result *= pow;
+                }
             }
         }
 
