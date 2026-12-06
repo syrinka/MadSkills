@@ -41,7 +41,7 @@ namespace RTMadSkills
                     prefix: new HarmonyMethod(typeof(Compatible), "VSE_AddForgetRateInfo_Prefix")
                 );
                 AccessTools.Field("VSE.ModCompat:MadSkills").SetValue(null, true);
-                AccessTools.Field("VSE.ModCompat:saturatedXPMultiplier").SetValue(null, (Func<float>)AccessTools.PropertyGetter(typeof(ModSettings), "SaturatedXPMultiplier").CreateDelegate(typeof(Func<float>)));
+                AccessTools.Field("VSE.ModCompat:saturatedXPMultiplier").SetValue(null, (Func<float>)(() => ModSettings.saturatedXPMultiplier));
                 harm.CreateReversePatcher(
                     AccessTools.Method("VSE.Passions.PassionManager:ForgetRateFactor"),
                     new HarmonyMethod(typeof(Compatible), nameof(Compatible.VSE_ForgetRateFactor))
@@ -94,7 +94,7 @@ namespace RTMadSkills
 
             if (sk.ExperiencedLevel() > 0)
             {
-                factor *= Mathf.Pow(ModSettings.ExperienceMultiplier, sk.ExperiencedLevel());
+                factor *= Mathf.Pow(ModSettings.experienceMultiplier, sk.ExperiencedLevel());
             }
 
             if (VSE)
@@ -131,9 +131,9 @@ namespace RTMadSkills
             var passionLoss = VSE_ForgetRateFactor(sk);
             builder.AppendLine("  - " + sk.passion.GetLabel() + ": x" + passionLoss.ToStringPercent("F0"));
 
-            if (sk.ExperiencedLevel() > 0 && ModSettings.ExperienceMultiplier != 1f)
+            if (sk.ExperiencedLevel() > 0 && ModSettings.experienceMultiplier != 1f)
             {
-                float factor = Mathf.Pow(ModSettings.ExperienceMultiplier, sk.ExperiencedLevel());
+                float factor = Mathf.Pow(ModSettings.experienceMultiplier, sk.ExperiencedLevel());
                 builder.AppendLine("  - " + "Experience".Translate() + ": x" + factor.ToStringPercent("F0"));
             }
 

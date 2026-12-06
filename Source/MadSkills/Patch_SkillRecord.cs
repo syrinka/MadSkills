@@ -6,9 +6,6 @@ using System.Reflection;
 using System.Reflection.Emit;
 using Verse;
 
-using UnityEngine;
-
-
 namespace RTMadSkills
 {
     // VEF gene skip check
@@ -33,7 +30,7 @@ namespace RTMadSkills
             }
             if (!ModSettings.disableDegrade || __instance.XpProgressPercent > 0.1f)
             {
-                float xpToLearn = VanillaDecay(__instance.GetLevel(includeAptitudes: false)) * ModSettings.DecayMultiplier;
+                float xpToLearn = VanillaDecay(__instance.GetLevel(includeAptitudes: false)) * ModSettings.decayMultiplier;
                 xpToLearn *= Compatible.ExtraFactor(__instance);
                 if (xpToLearn != 0.0f)
                 {
@@ -74,8 +71,6 @@ namespace RTMadSkills
     [HarmonyPatch("LearnRateFactor")]
     internal static class Patch_SkillRecordLearnRateFactor
     {
-        public static Dictionary<int, float> powerCache = new Dictionary<int, float>();
-
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var _instructions = instructions.MethodReplacer(
@@ -88,28 +83,10 @@ namespace RTMadSkills
                 if (!patched && instruction.opcode == OpCodes.Ldc_R4 && System.Convert.ToSingle(instruction.operand) == 0.2f)
                 {
                     patched = true;
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.PropertyGetter(typeof(ModSettings), nameof(ModSettings.SaturatedXPMultiplier)));
+                    yield return new CodeInstruction(OpCodes.Ldsfld, AccessTools.Field(typeof(ModSettings), nameof(ModSettings.saturatedXPMultiplier)));
                     continue;
                 }
                 yield return instruction;
-            }
-        }
-
-        private static void Postfix(SkillRecord __instance, ref float __result)
-        {
-            var level = __instance.GetUnclampedLevel();
-            if (level > 20 && ModSettings.overlimitXPMultiplier != 1f)
-            {
-                if (powerCache.ContainsKey(level))
-                {
-                    __result *= powerCache[level];
-                }
-                else
-                {
-                    var pow = Mathf.Pow(ModSettings.overlimitXPMultiplier, level - 20);
-                    powerCache[level] = pow;
-                    __result *= pow;
-                }
             }
         }
 
